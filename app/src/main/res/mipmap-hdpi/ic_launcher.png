@@ -1,0 +1,10 @@
+# This would be a binary PNG file. For the demo, we'll create a placeholder text file.
+# In a real project, you would have actual PNG icon files here.
+# Icon files should be:
+# - mipmap-mdpi: 48x48px
+# - mipmap-hdpi: 72x72px  
+# - mipmap-xhdpi: 96x96px
+# - mipmap-xxhdpi: 144x144px
+# - mipmap-xxxhdpi: 192x192px
+
+# Placeholder for ic_launcher.png (72x72px for hdpi)

@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #111b21;
+  color: white;
+}
+
+/* Custom scrollbar for WhatsApp-like appearance */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #202c33;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8696a0;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #aebac1;
+}
+
+.message-bubble {
+  animation: slideIn 0.3s ease-out;
+  position: relative;
+}
+
+.message-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Outgoing message tail */
+.message-bubble.bg-\[#005c4b\]::before {
+  right: -8px;
+  border-left: 8px solid #005c4b;
+  border-bottom: 8px solid transparent;
+}
+
+/* Incoming message tail */
+.message-bubble.bg-\[#202c33\]::before {
+  left: -8px;
+  border-right: 8px solid #202c33;
+  border-bottom: 8px solid transparent;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notification {
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* WhatsApp-like input focus */
+input:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #00a884;
+}
+
+/* Custom radio button styling */
+input[type="radio"]:checked {
+  accent-color: #00a884;
+}
+
+/* Smooth transitions */
+* {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .max-w-md {
+    max-width: 100%;
+  }
+}
